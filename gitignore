@@ -1,0 +1,529 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# Student Performance Prediction System - Git Ignore Rules
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Python & Virtual Environment
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.env.local
+.env.*.local
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Streamlit Specific
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Streamlit cache
+.streamlit/
+.streamlit_cache/
+.streamlit_cache_two/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Streamlit configuration
+.streamlit/config.toml
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Flask & Web Framework
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Flask instance folder
+instance/
+
+# Flask static files
+static/
+staticfiles/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# IDE & Editor Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Visual Studio Code
+.vscode/
+.vscode
+*.code-workspace
+.history/
+.devcontainer/
+
+# PyCharm / IntelliJ
+.idea/
+.idea
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+.vim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+*~
+.swp
+.swo
+*.swn
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Nano
+.#*
+*~
+
+# Atom
+.atom/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# OS Specific Files
+# ─────────────────────────────────────────────────────────────────────────────
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.exe
+*.bat
+
+# Linux
+*.directory
+.directory
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Project Specific Files
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Machine Learning Model (unless version controlled)
+# Uncomment to ignore model files
+# *.pkl
+# *.joblib
+# *.h5
+# *.pt
+# *.pth
+
+# Large data files (backup, but keep in repo for training)
+# *.csv.bak
+# *.csv.old
+
+# Temporary prediction outputs
+predictions_*.csv
+temp_*.csv
+test_*.csv
+
+# Local configuration overrides
+.env.local
+.env.*.local
+config.local.py
+settings.local.py
+
+# Database files (if using SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and debugging
+*.log
+logs/
+debug/
+temp/
+tmp/
+
+# OS temporary files
+.tmp/
+.temp/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Version Control Specific
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Git related
+.git/
+.gitmodules
+.gitlab-ci.yml
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Package Management
+# ─────────────────────────────────────────────────────────────────────────────
+
+# npm / Node.js (if integrated)
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.npm
+.node_repl_history
+
+# Poetry
+poetry.lock
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CI/CD & Deployment
+# ─────────────────────────────────────────────────────────────────────────────
+
+# GitHub Actions
+.github/workflows/secrets.yml
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Kubernetes
+k8s/secrets/
+
+# Heroku
+.env.production
+Procfile.local
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Testing & Quality Assurance
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Pytest
+.pytest_cache/
+.pytest/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Black formatter
+.black
+
+# Flake8
+.flake8
+
+# isort
+.isort.cfg
+
+# Mypy
+.mypy_cache/
+.dmypy.json
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Build & Distribution
+# ─────────────────────────────────────────────────────────────────────────────
+
+build/
+dist/
+*.egg-info/
+*.whl
+wheels/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Documentation
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Sphinx
+docs/_build/
+site/
+
+# MkDocs
+site/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Backup & Archive Files
+# ─────────────────────────────────────────────────────────────────────────────
+
+*.bak
+*.backup
+*.back
+*.orig
+*.old
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+
+# Archive files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Security & Sensitive Data (CRITICAL)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+secrets.txt
+credentials.json
+api_keys.txt
+.streamlit/secrets.toml
+
+# SSH Keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+id_rsa*
+id_dsa*
+id_ecdsa*
+
+# Database credentials
+database.ini
+db_config.py
+
+# AWS credentials
+aws_credentials
+.aws/
+
+# GCP credentials
+google_credentials.json
+service_account.json
+
+# API Keys in configs
+api_keys.py
+config_secrets.py
+
+# ─────────────────────────────────────────────────────────────────────────────
+# User Data & Personal Information
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Student records (sensitive data)
+# Uncomment if storing sensitive data locally
+# student_records/
+# student_data/
+# personal_data/
+
+# Export files with sensitive data
+exports/sensitive/
+predictions/private/
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Browser & Network
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Cache files
+*.cache
+cache/
+.cache/
+
+# Browser storage
+localStorage.json
+sessionStorage.json
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Miscellaneous
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Custom project files to ignore
+# Add project-specific files here:
+
+# Temporary test files
+test_temp/
+test_output/
+
+# Scratch files
+scratch/
+sandbox/
+experiments/
+
+# Generated files
+*.generated.*
+auto_generated/
+
+# Compiler output
+*.o
+*.a
+*.so
+
+# Virtual machine
+.vagrant/
+Vagrantfile.local
+
+# ═══════════════════════════════════════════════════════════════════════════
+# IMPORTANT NOTES:
+# ═══════════════════════════════════════════════════════════════════════════
+#
+# 1. SECRETS & CREDENTIALS: NEVER commit sensitive data like API keys,
+#    database passwords, or authentication tokens. Use .env files and
+#    .env.example templates instead.
+#
+# 2. LARGE FILES: Machine learning models and large datasets should be
+#    stored in Git LFS (Large File Storage) or cloud storage, not in
+#    the regular repository.
+#
+# 3. VIRTUAL ENVIRONMENT: Always use virtual environments (venv, conda)
+#    and add them to .gitignore. Share requirements.txt instead.
+#
+# 4. ENVIRONMENT FILES: Commit .env.example with dummy values, but
+#    NEVER commit .env with actual credentials.
+#
+# 5. IDE SETTINGS: Each developer may have different IDE configurations.
+#    Keep IDE files in .gitignore unless they're project-specific.
+#
+# 6. TEMPORARY FILES: Don't commit cache files, logs, or temporary
+#    outputs. These should be regenerated on each run.
+#
+# 7. REVIEWED REGULARLY: Review this file periodically to ensure
+#    no sensitive data is accidentally added.
+#
+# Example .gitignore check before commit:
+# $ git status          # View staged changes
+# $ git diff --cached   # Review staged files
+#
+# ═══════════════════════════════════════════════════════════════════════════
