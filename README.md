@@ -1,842 +1,285 @@
-# 📊 Student Performance Prediction System
+# Cổng Đào tạo Đại học & Cảnh báo Sớm Rớt môn
 
-A comprehensive full-stack machine learning application that predicts student academic performance based on behavioral and attendance metrics. The system leverages scikit-learn's advanced ML pipelines with an intuitive Streamlit frontend and robust Flask REST API backend.
+EduPortal AI là ứng dụng máy học hỗ trợ quản lý học vụ đại học, theo dõi kết quả học tập và cảnh báo sớm sinh viên có nguy cơ rớt môn. Dự án gồm giao diện **Streamlit**, API **Flask** và cơ sở dữ liệu **SQLite**.
 
-## 🎯 Project Overview
+## Tính năng chính
 
-**Student Performance Prediction System** is an intelligent academic analytics platform designed to identify at-risk students and provide data-driven insights into factors influencing academic success. The application combines behavioral analysis, attendance tracking, and machine learning to deliver accurate performance predictions.
+- Đăng nhập theo hai phân hệ: giảng viên/đào tạo và sinh viên.
+- Tổng quan học vụ: số sinh viên, lớp học phần, bảng điểm và cảnh báo.
+- Quản lý danh sách sinh viên, học phần, đăng ký học phần và bảng điểm.
+- Tra cứu thời khóa biểu, lịch thi, thông báo và thông tin cá nhân sinh viên.
+- Dự báo sớm kết quả học phần từ chuyên cần, điểm chuyên cần, TX1 và TX2/Giữa kỳ.
+- Dự báo đầy đủ khi đã có điểm cuối học phần.
+- Ước lượng xác suất rớt môn, mức nguy cơ, điểm rớt và đề xuất hỗ trợ.
+- Quản lý phiếu cảnh báo, lưu lịch sử dự báo và cập nhật trạng thái xử lý.
+- Dự báo hàng loạt cho nhiều sinh viên và huấn luyện lại mô hình từ dữ liệu hiện có.
 
-### ✨ Key Features
+## Công nghệ sử dụng
 
-✅ **Intelligent Prediction Engine**: ML model predicts student performance (High/Low) with ~82% accuracy  
-✅ **Multi-Page Interface**: Secure login system with intuitive analysis dashboard  
-✅ **Real-Time Predictions**: Instant performance forecasting based on behavioral inputs  
-✅ **Visual Feedback System**:
-   - 🎊 **Balloons** for High Performance (≥70%)
-   - ❄️ **Snow** for Mid Performance (55-69%)
-   - 🎭 **Custom Animations** for Low Performance (<55%)
+| Thành phần | Công nghệ |
+|---|---|
+| Giao diện | Streamlit |
+| API | Flask |
+| Cơ sở dữ liệu | SQLite |
+| Mô hình | scikit-learn |
+| Xử lý dữ liệu | pandas, NumPy |
+| Biểu đồ | Altair |
+| Lưu mô hình | joblib |
+| Gọi API từ giao diện | requests |
 
-✅ **REST API**: Production-ready Flask API with comprehensive documentation  
-✅ **Data Export**: Download prediction results in CSV format  
-✅ **Scalable Architecture**: Modular design supporting easy extensions  
+## Cấu trúc dự án
 
----
-
-## 📁 Project Structure
-
-```
-student-performance-prediction/
-│
-├── frontend/
-│   └── frontend.py                      # Streamlit UI application
-│
-├── backend/
-│   └── backend.py                       # Flask REST API & ML model
-│
-├── data/
-│   ├── attendance_survey.csv            # Training dataset (100 samples)
-│   └── marks_percentage_prediction.pkl  # Pre-trained ML model (binary/pickle)
-│
-├── requirements.txt                     # Python dependencies
-├── README.md                            # Project documentation
-├── .gitignore                           # Git ignore rules
-└── .env.example                         # Environment configuration template
-```
-
----
-
-## 🚀 Quick Start Guide (4 Simple Steps)
-
-### **Step 1: Clone/Download Project**
-
-```bash
-# Create project directory
-mkdir student-performance-prediction
-cd student-performance-prediction
-
-# Copy all project files into this directory
-# - frontend.py
-# - backend.py
-# - requirements.txt
-# - attendance_survey.csv
-# - marks_percentage_prediction.pkl
+```text
+HocMay/
+├── backend.py                         # Flask API và mô hình ML
+├── frontend.py                        # Giao diện Streamlit
+├── database.py                        # Khởi tạo, truy vấn và seed SQLite
+├── eduguard.db                        # Cơ sở dữ liệu SQLite
+├── university_grades_dataset.csv      # Bộ dữ liệu điểm học phần
+├── student_grade_ai_model.pkl         # Bundle mô hình đã huấn luyện
+├── requirements.txt                   # Thư viện Python
+├── README.md
+└── gitignore
 ```
 
-### **Step 2: Create Virtual Environment (Recommended)**
+## Yêu cầu môi trường
 
-```bash
-# Create virtual environment
-python -m venv venv
+- Python 3.9 trở lên.
+- Trình duyệt web.
+- Thư viện được khai báo trong `requirements.txt`.
 
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
+Khuyến nghị sử dụng môi trường ảo để tránh xung đột thư viện.
 
-# On macOS/Linux:
-source venv/bin/activate
-```
-
-### **Step 3: Install Dependencies**
-
-```bash
-# Install all required packages
+```powershell
+cd HocMay
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Expected output:
-```
-Successfully installed streamlit-1.28.0 pandas-2.0.0 numpy-1.25.0 
-scikit-learn-1.3.0 flask-2.3.0 joblib-1.3.0 requests-2.31.0
+Nếu PowerShell không cho chạy script kích hoạt môi trường, có thể dùng:
+
+```powershell
+.venv\Scripts\activate.bat
 ```
 
-### **Step 4: Run the Application**
+## Chạy ứng dụng
 
-**Terminal 1 - Start Backend Server:**
-```bash
+Cần mở hai cửa sổ terminal tại thư mục gốc dự án.
+
+### 1. Khởi chạy API
+
+```powershell
 python backend.py
 ```
 
-Expected output:
-```
-======================================================================
-🚀 Student Performance Prediction Backend Starting...
-======================================================================
+API mặc định chạy tại `http://127.0.0.1:5000`.
 
-🔄 Training ML model from data...
-✅ Model trained successfully!
-   R² Score: 0.8234
-   Training samples: 80, Test samples: 20
+Kiểm tra trạng thái:
 
-======================================================================
-✅ Backend ready!
-📍 API running on http://127.0.0.1:5000
-📊 Health check: GET http://127.0.0.1:5000/api/health
-🔮 Prediction endpoint: POST http://127.0.0.1:5000/api/predict
-======================================================================
+```text
+GET http://127.0.0.1:5000/api/health
 ```
 
-**Terminal 2 - Start Frontend Application:**
-```bash
+### 2. Khởi chạy giao diện
+
+```powershell
 streamlit run frontend.py
 ```
 
-Expected output:
-```
-  You can now view your Streamlit app in your browser.
+Giao diện mặc định chạy tại `http://localhost:8501`.
 
-  Local URL: http://localhost:8501
-```
+Dữ liệu và mô hình được khởi tạo tự động khi backend bắt đầu nếu chưa tồn tại.
 
----
+## Tài khoản demo
 
-## 💻 User Guide
+| Vai trò | Tài khoản | Mật khẩu |
+|---|---|---|
+| Giảng viên / Đào tạo | `giangvien` | `123456` |
+| Giảng viên / Đào tạo thay thế | `admin` | `123456` |
+| Sinh viên nguy cơ cao | `22CNTT001` | `123456` |
+| Sinh viên thành tích tốt | `22CNTT002` | `123456` |
 
-### **Page 1: Student Authentication**
+Tài khoản demo chỉ phù hợp cho môi trường phát triển và thử nghiệm.
 
-1. **Enter Personal Details**:
-   - Student Name (e.g., "Ravi Kumar")
-   - Register Number (e.g., "21CSE001")
-   - Password (for session security)
+## Các phân hệ giao diện
 
-2. **Select Academic Information**:
-   - Department (CSE, ECE, ME, etc.)
-   - Year (I, II, III, IV)
-   - Section (A, B, C, etc.)
+- **Tổng quan & Thông báo**: thống kê, bảng tin và thông báo học vụ.
+- **Danh sách & Điểm Sinh viên**: xem danh sách sinh viên và hồ sơ học tập.
+- **Sổ điểm học phần**: cập nhật chuyên cần, điểm chuyên cần, TX1, TX2/Giữa kỳ và điểm cuối.
+- **Cổng Sinh viên**: GPA, bảng điểm, thời khóa biểu, đăng ký học phần và cảnh báo cá nhân.
+- **Thời khóa biểu & Lịch thi**: tra cứu lịch học theo sinh viên hoặc lịch chung.
+- **Dự báo AI**: nhập đầu điểm hoặc mô phỏng kết quả học phần.
+- **Cảnh báo Sớm Rớt môn**: xem, lọc và cập nhật trạng thái phiếu cảnh báo.
+- **Dự báo hàng loạt**: dự báo nhiều bản ghi bằng dữ liệu nhập trên giao diện.
 
-3. **Click "▶ Enter App"** to proceed to analysis
+## Luồng dự báo AI
 
-### **Page 2: Performance Analysis & Prediction**
+Mô hình hỗ trợ hai tình huống:
 
-#### Input Parameters
+### Dự báo sớm — 4 đầu điểm
 
-The system analyzes four key behavioral and attendance metrics:
+Được sử dụng khi chưa có điểm cuối học phần:
 
-| Parameter | Type | Range | Example |
-|-----------|------|-------|---------|
-| **Attendance %** | Slider | 0-100% | 85% |
-| **Pays Attention** | Dropdown | Rarely/Sometimes/Always | Always |
-| **Takes Notes** | Dropdown | No/Yes | Yes |
-| **Teacher Interaction** | Dropdown | Never/Rarely/Often | Often |
+- Tỷ lệ chuyên cần (`attendance_pct`), thang 0–100.
+- Điểm chuyên cần (`cc_score`), thang 10.
+- Điểm thường xuyên 1 (`tx1_score`), thang 10.
+- Điểm thường xuyên 2 hoặc Giữa kỳ (`tx2_score`), thang 10.
 
-#### How to Use
+Mô hình dự đoán điểm cuối học phần, điểm tổng kết và xác suất rớt môn.
 
-1. **Adjust Attendance**: Use the slider to set attendance percentage
-2. **Select Behavioral Factors**: Choose from dropdown options
-3. **Click "🔮 Analyse & Predict"**: Trigger ML prediction
-4. **View Results**: See predicted performance level with visual feedback
+### Đánh giá đầy đủ — 5 đầu điểm
 
-#### Prediction Results
+Khi đã có điểm cuối học phần (`final_score`), mô hình sử dụng cả năm đầu điểm để dự đoán điểm tổng kết và xác suất rớt môn.
 
-The system provides immediate feedback:
+Điểm tổng kết trong dữ liệu huấn luyện được tính theo công thức:
 
-```
-┌─────────────────────────────────────┐
-│ 📊 PREDICTION RESULTS               │
-├─────────────────────────────────────┤
-│ Predicted Marks: 78.45%             │
-│ Performance Level: HIGH             │
-│ Confidence Score: 82.3%             │
-│ Recommendation: Excellent effort!   │
-└─────────────────────────────────────┘
+```text
+Tổng kết = 10% Điểm chuyên cần
+         + 20% Điểm thường xuyên 1
+         + 20% Điểm thường xuyên 2/Giữa kỳ
+         + 50% Điểm cuối học phần
 ```
 
----
+Một sinh viên được gắn nhãn rớt khi ít nhất một điều kiện sau xảy ra:
 
-## 🔌 API Documentation
+- Tổng kết thấp hơn 4.0.
+- Chuyên cần thấp hơn 65%.
+- Điểm cuối học phần thấp hơn 2.0.
 
-### **Base URL**
+## Quy trình dữ liệu và huấn luyện
+
+Backend kết hợp dữ liệu từ:
+
+- `university_grades_dataset.csv` — bộ dữ liệu tổng hợp mặc định.
+- Các bản ghi học phần đã đủ điểm trong bảng `enrollments` của SQLite.
+
+Hai lớp mô hình chính:
+
+- **Gradient Boosting Regressor**: dự báo điểm cuối và điểm tổng kết.
+- **Random Forest Classifier**: phân loại nguy cơ rớt môn.
+
+Mô hình được lưu thành `student_grade_ai_model.pkl`. Có thể huấn luyện lại bằng API `POST /api/train` hoặc chức năng huấn luyện trên giao diện.
+
+> Các chỉ số hiệu năng hiển thị trong ứng dụng được tính trên tập kiểm thử 20% với seed cố định. Chúng không thay thế đánh giá nghiệp vụ hoặc kiểm thử ngoại tuyến trên dữ liệu thực tế.
+
+## Cơ sở dữ liệu SQLite
+
+Database mặc định là `eduguard.db`, chứa các bảng:
+
+- `students`: thông tin sinh viên.
+- `courses`: học phần, giảng viên, phòng học và lịch học.
+- `enrollments`: đăng ký, chuyên cần và điểm từng học phần.
+- `announcements`: thông báo học vụ.
+- `predictions`: lịch sử dự báo AI.
+- `alerts`: phiếu cảnh báo sớm rớt môn.
+
+File `database.py` chịu trách nhiệm khởi tạo, migration cột mới, truy vấn và seed dữ liệu mẫu.
+
+## API chính
+
+Base URL: `http://127.0.0.1:5000`
+
+| Phương thức | Endpoint | Chức năng |
+|---|---|---|
+| `GET` | `/api/health` | Kiểm tra API và trạng thái mô hình |
+| `GET` | `/api/model-info` | Xem chỉ số mô hình |
+| `POST` | `/api/train` | Huấn luyện lại mô hình |
+| `GET` | `/api/dashboard` | Dữ liệu tổng quan |
+| `GET` | `/api/students/next-id` | Sinh mã sinh viên kế tiếp |
+| `GET`, `POST` | `/api/students` | Danh sách hoặc tạo sinh viên |
+| `POST` | `/api/predict` | Dự báo một bản ghi |
+| `POST` | `/api/simulate` | Mô phỏng dự báo không lưu dữ liệu |
+| `POST` | `/api/predict-batch` | Dự báo hàng loạt |
+| `GET` | `/api/courses` | Danh sách học phần |
+| `POST` | `/api/courses` | Tạo hoặc cập nhật học phần |
+| `POST` | `/api/enroll` | Đăng ký học phần |
+| `GET`, `POST` | `/api/gradebook/<course_code>` | Xem hoặc cập nhật sổ điểm |
+| `GET` | `/api/student-portal/<student_id>` | Dữ liệu cổng sinh viên |
+| `GET`, `POST` | `/api/announcements` | Xem hoặc tạo thông báo |
+| `GET` | `/api/alerts` | Danh sách cảnh báo |
+| `PATCH` | `/api/alerts/<alert_id>` | Cập nhật trạng thái cảnh báo |
+| `GET` | `/api/history` | Lịch sử dự báo |
+
+### Ví dụ gọi dự báo
+
+```powershell
+Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/predict" `
+  -Method POST `
+  -ContentType "application/json" `
+  -Body '{"attendance_pct":82,"cc_score":7.5,"tx1_score":6.8,"tx2_score":7.0}'
 ```
-http://127.0.0.1:5000
-```
 
-### **Endpoints**
+Ví dụ JSON khi đã có điểm cuối:
 
-#### 1. Health Check
-```http
-GET /api/health
-```
-
-**Response (200 OK):**
 ```json
 {
-  "status": "healthy",
-  "service": "Student Performance Prediction API",
-  "model_loaded": true
+  "attendance_pct": 82,
+  "cc_score": 7.5,
+  "tx1_score": 6.8,
+  "tx2_score": 7.0,
+  "final_score": 6.5
 }
 ```
 
----
+## Cách đọc kết quả cảnh báo
 
-#### 2. Make Prediction ⭐
-```http
-POST /api/predict
-Content-Type: application/json
-```
+- **Cao**: xác suất rớt môn cao hoặc vi phạm ngưỡng chuyên cần/điểm liệt.
+- **Trung bình/Chờ theo dõi**: có một hoặc nhiều yếu tố rủi ro cần theo dõi.
+- **Thấp/An toàn**: các chỉ tiêu dự báo chưa vượt ngưỡng cảnh báo.
 
-**Request Body:**
-```json
-{
-  "attendance_pct": 85,
-  "pays_attention": "Always",
-  "takes_notes": "Yes",
-  "teacher_interaction": "Often",
-  "sits_where": "Front",
-  "asks_doubts": "Yes",
-  "revisits_class_content": "Always"
-}
-```
+Kết quả chỉ mang tính hỗ trợ ra quyết định. Cố vấn học tập cần đối chiếu quy định đào tạo, tình hình thực tế và dữ liệu điểm chuẩn của nhà trường.
 
-**Response (200 OK):**
-```json
-{
-  "success": true,
-  "predicted_marks": 78.45,
-  "performance_level": "High",
-  "rounded_marks": 78,
-  "message": "Prediction successful"
-}
-```
+## Xử lý lỗi thường gặp
 
-**Error Response (400 Bad Request):**
-```json
-{
-  "success": false,
-  "error": "Missing required fields: attendance_pct, pays_attention"
-}
-```
+### Frontend báo không kết nối được backend
 
----
+1. Kiểm tra terminal backend còn chạy hay không.
+2. Mở `http://127.0.0.1:5000/api/health`.
+3. Chạy lại `python backend.py`.
 
-#### 3. Train Model (Optional)
-```http
-POST /api/train
-```
+### Port 5000 hoặc 8501 đã được sử dụng
 
-**Response (200 OK):**
-```json
-{
-  "success": true,
-  "message": "Model trained successfully",
-  "r2_score": 0.8234,
-  "training_samples": 80,
-  "test_samples": 20
-}
-```
-
----
-
-## 🧠 Machine Learning Model
-
-### **Model Architecture**
-
-The prediction engine uses a sophisticated scikit-learn pipeline:
-
-```
-┌──────────────────────────────────────────────────────┐
-│ Input Features (7)                                   │
-│ ├─ attendance_pct (0-100)                            │
-│ ├─ sits_where (Back=0, Middle=1, Front=2)           │
-│ ├─ pays_attention (Rarely=0, Sometimes=1, Always=2) │
-│ ├─ asks_doubts (No=0, Yes=1)                        │
-│ ├─ takes_notes (No=0, Yes=1)                        │
-│ ├─ teacher_interaction (Never=0, Rarely=1, Often=2) │
-│ └─ revisits_class_content (Never=0, Sometimes=1, ...) │
-└──────────────────────────────────────────────────────┘
-                          ↓
-                  [StandardScaler]
-                   (Normalization)
-                          ↓
-              [PolynomialFeatures]
-             (degree=2, 21 features)
-                          ↓
-                [LinearRegression]
-                  (Training on 80% data)
-                          ↓
-┌──────────────────────────────────────────────────────┐
-│ Output (0-100%)                                      │
-│ ├─ predicted_marks: Float value                     │
-│ └─ performance_level: "High" (>60%) or "Low" (≤60%) │
-└──────────────────────────────────────────────────────┘
-```
-
-### **Model Performance Metrics**
-
-| Metric | Value |
-|--------|-------|
-| **R² Score** | 0.8234 |
-| **Train/Test Split** | 80/20 |
-| **Training Samples** | 80 |
-| **Test Samples** | 20 |
-| **Total Data Points** | 100 |
-| **Features** | 7 behavioral & attendance metrics |
-| **Polynomial Degree** | 2 |
-
-### **Feature Encoding**
+Chạy ứng dụng với cổng khác nếu muốn, đồng thời cập nhật `BACKEND_URL` trong `frontend.py` khi đổi cổng của backend:
 
 ```python
-FEATURE_ENCODING = {
-    'sits_where': {
-        'Back': 0,
-        'Middle': 1,
-        'Front': 2
-    },
-    'pays_attention': {
-        'Rarely': 0,
-        'Sometimes': 1,
-        'Always': 2
-    },
-    'asks_doubts': {'No': 0, 'Yes': 1},
-    'takes_notes': {'No': 0, 'Yes': 1},
-    'teacher_interaction': {
-        'Never': 0,
-        'Rarely': 1,
-        'Often': 2
-    },
-    'revisits_class_content': {
-        'Never': 0,
-        'Sometimes': 1,
-        'Always': 2
-    }
-}
+BACKEND_URL = "http://127.0.0.1:5001"
 ```
 
----
-
-## 📊 Data Format
-
-### **Training Data (attendance_survey.csv)**
-
-```csv
-attendance_pct,sits_where,pays_attention,asks_doubts,takes_notes,teacher_interaction,revisits_class_content,marks_pct
-93,Front,Always,No,Yes,Often,Always,74.8
-83,Front,Always,No,Yes,Never,Always,59.7
-69,Back,Rarely,No,No,Never,Always,35
-...
-```
-
-**Data Statistics:**
-- Total Records: 100
-- Features: 7
-- Target Variable: marks_pct (0-100)
-- Missing Values: None
-- Categorical Features: 6
-- Numerical Features: 1 (attendance_pct)
-
----
-
-## 🛠️ Technology Stack
-
-| Component | Technology | Version |
-|-----------|-----------|---------|
-| **Frontend** | Streamlit | ≥1.28.0 |
-| **Backend** | Flask | ≥2.3.0 |
-| **ML Framework** | Scikit-Learn | ≥1.3.0 |
-| **Data Processing** | Pandas | ≥2.0.0 |
-| **Numerical Computing** | NumPy | ≥1.25.0 |
-| **Model Serialization** | Joblib | ≥1.3.0 |
-| **HTTP Client** | Requests | ≥2.31.0 |
-| **Python** | 3.8+ | Recommended 3.10+ |
-
----
-
-## ⚙️ Configuration & Customization
-
-### **Changing Model Parameters**
-
-Edit `backend.py`:
+Và đổi tham số `app.run` trong `backend.py` cho khớp:
 
 ```python
-# Line 95-101: Modify polynomial degree or scaler
-self.model = Pipeline([
-    ('scaler', StandardScaler()),
-    ('poly', PolynomialFeatures(degree=3)),  # Change from 2
-    ('model', LinearRegression())
-])
+app.run(host="127.0.0.1", port=5001, debug=False, use_reloader=False)
 ```
 
-Then retrain:
-```bash
-curl -X POST http://127.0.0.1:5000/api/train
+### Thiếu thư viện
+
+```powershell
+pip install -r requirements.txt
 ```
 
-### **Adjusting Performance Thresholds**
+Nếu máy thiếu thư viện Altair hoặc lỗi import, có thể cài trực tiếp:
 
-Edit `frontend.py`:
-
-```python
-def get_performance_category(marks_pct):
-    if marks_pct >= 75:      # Change threshold from 70
-        return "high"
-    elif marks_pct >= 60:    # Change threshold from 55
-        return "mid"
-    else:
-        return "low"
+```powershell
+pip install altair
 ```
 
-### **Adding New Features**
+### Mô hình không tải được
 
-1. Add column to `attendance_survey.csv`
-2. Update `label_encoders` in `backend.py`
-3. Update `encode_inputs()` method
-4. Add UI element in `main_app()` in `frontend.py`
+Xóa `student_grade_ai_model.pkl` và khởi chạy lại backend để backend huấn luyện mô hình mặc định. Không xóa `eduguard.db` trừ khi chủ ý reset toàn bộ dữ liệu thử nghiệm.
 
-### **Environment Variables**
+### Muốn reset dữ liệu demo
 
-Create `.env` file:
+Xóa `eduguard.db` trước khi chạy `python backend.py`. Backend sẽ khởi tạo lại database và dữ liệu mẫu.
 
-```env
-FLASK_PORT=5000
-FLASK_DEBUG=False
-STREAMLIT_PORT=8501
-DATA_PATH=attendance_survey.csv
-MODEL_PATH=marks_percentage_prediction.pkl
-TEST_SIZE=0.2
-RANDOM_STATE=42
-```
+## Ghi chú triển khai và bảo mật
 
----
+- Hệ thống demo hiện dùng xác thực cố định phía giao diện, chưa có mật khẩu băm hoặc phiên OAuth/JWT.
+- Không dùng dữ liệu thật hoặc tài khoản demo để triển khai công khai mà chưa bổ sung xác thực, phân quyền và mã hóa truyền tải.
+- API hiện mở ở `127.0.0.1`; để triển khai mạng nội bộ cần cấu hình firewall, biến môi trường và xác thực API.
+- SQLite phù hợp cho thử nghiệm và triển khai quy mô nhỏ; không nên coi là giải pháp đồng thời đa người dùng ở quy mô sản xuất.
 
-## 🔍 Troubleshooting
+## Giấy phép
 
-### **Issue: "Cannot connect to backend" Error**
-
-**Solution:**
-1. Verify backend is running: `python backend.py`
-2. Check if port 5000 is available
-3. Wait for "✅ Backend ready!" message
-4. Refresh Streamlit page (F5)
-5. Check firewall/antivirus settings
-
-### **Issue: "ModuleNotFoundError: No module named 'streamlit'"**
-
-**Solution:**
-```bash
-# Reinstall dependencies
-pip install --upgrade -r requirements.txt
-
-# Or individual packages
-pip install streamlit flask scikit-learn pandas numpy joblib
-```
-
-### **Issue: "Port 5000 already in use"**
-
-**Solution:**
-
-**Windows:**
-```bash
-# Find process using port 5000
-netstat -ano | findstr :5000
-
-# Kill process (replace PID)
-taskkill /PID <PID> /F
-
-# Or use alternative port in backend.py
-# Change: app.run(host='127.0.0.1', port=5001, ...)
-```
-
-**macOS/Linux:**
-```bash
-# Find process using port 5000
-lsof -i :5000
-
-# Kill process
-kill -9 <PID>
-```
-
-### **Issue: "FileNotFoundError: attendance_survey.csv"**
-
-**Solution:**
-1. Ensure `attendance_survey.csv` is in project root
-2. Check file permissions (readable)
-3. Verify CSV encoding (UTF-8)
-4. Check file path in `backend.py` MLModelHandler initialization
-
-### **Issue: Prediction returns unrealistic values (>100 or <0)**
-
-**Solution:**
-- Data is automatically clamped to 0-100 range (see line 165 in backend.py)
-- Retrain model if issue persists: `POST /api/train`
-- Check input encoding values match label_encoders
-
-### **Issue: Model file corrupted (.pkl)**
-
-**Solution:**
-```bash
-# Delete old model - backend will retrain automatically
-rm marks_percentage_prediction.pkl
-
-# Restart backend
-python backend.py
-```
-
----
-
-## 📈 Performance Prediction Interpretation
-
-### **High Performance (≥70%)**
-- **Interpretation**: Student is on track for excellent academic performance
-- **Factors**: Strong attendance, consistent note-taking, regular class engagement
-- **Recommendation**: Maintain current study habits; encourage peer mentoring
-- **Celebration**: 🎊 Balloons animation
-
-### **Mid Performance (55-69%)**
-- **Interpretation**: Student has potential but needs improvement
-- **Factors**: Moderate attendance, inconsistent engagement
-- **Recommendation**: Increase class participation; establish study routine
-- **Celebration**: ❄️ Snow animation
-
-### **Low Performance (<55%)**
-- **Interpretation**: Student requires immediate academic intervention
-- **Factors**: Low attendance, minimal class engagement, poor note-taking
-- **Recommendation**: One-on-one mentoring, attendance monitoring, study plan
-- **Celebration**: 🎭 Bouncing emoji animation
-
----
-
-## 📥 Export & Data Management
-
-### **Download Predictions**
-
-After prediction, click **"⬇️ Download Predictions CSV"** to export:
-
-```csv
-Student Name,Register Number,Department,Year,Section,attendance_pct,pays_attention,takes_notes,teacher_interaction,sits_where,asks_doubts,revisits_class_content,ML_predicted_marks,performance_level,prediction_timestamp
-Ravi Kumar,21CSE001,CSE,II,A,85,Always,Yes,Often,Front,Yes,Always,78.45,High,2024-01-15 14:32:00
-```
-
-### **Batch Predictions**
-
-For multiple students, prepare CSV and use the API:
-
-```bash
-curl -X POST http://127.0.0.1:5000/api/predict \
-  -H "Content-Type: application/json" \
-  -d '{
-    "attendance_pct": 85,
-    "sits_where": "Front",
-    "pays_attention": "Always",
-    "asks_doubts": "Yes",
-    "takes_notes": "Yes",
-    "teacher_interaction": "Often",
-    "revisits_class_content": "Always"
-  }'
-```
-
----
-
-## 🔐 Security Considerations
-
-### **Current Implementation**
-- Session-based authentication (Streamlit session state)
-- No persistent credential storage
-- Local execution only (no cloud dependencies)
-- Input validation at API level
-
-### **Production Recommendations**
-- Implement JWT authentication
-- Add database (PostgreSQL/MongoDB) for persistent storage
-- Use HTTPS/SSL for API communication
-- Implement rate limiting on `/api/predict`
-- Add API key management
-- Encrypt sensitive data
-- Use environment variables for configuration
-
-### **Data Privacy**
-- Student data stored locally in session
-- No external data transmission
-- Option to clear session history
-- CSV exports remain on user's machine
-
----
-
-## 📋 System Requirements
-
-| Requirement | Specification |
-|------------|---------------|
-| **Operating System** | Windows, macOS, Linux |
-| **Python Version** | 3.8 - 3.11 (3.10 recommended) |
-| **RAM** | 2GB minimum, 4GB recommended |
-| **Storage** | 500MB for dependencies + 50MB project files |
-| **Browser** | Chrome, Firefox, Safari, Edge (modern versions) |
-| **Internet** | Not required (offline capable) |
-| **Network Ports** | 5000 (backend), 8501 (frontend) |
-
----
-
-## 🚀 Deployment Options
-
-### **Option 1: Local Development (Current)**
-- Suitable for learning and testing
-- No additional setup required
-- Limited to single machine access
-
-### **Option 2: Docker Containerization**
-```dockerfile
-FROM python:3.10-slim
-WORKDIR /app
-COPY . .
-RUN pip install -r requirements.txt
-EXPOSE 5000 8501
-CMD python backend.py & streamlit run frontend.py
-```
-
-### **Option 3: Heroku Deployment**
-```bash
-# Initialize Heroku
-heroku login
-heroku create student-performance-app
-
-# Deploy
-git push heroku main
-```
-
-### **Option 4: AWS/Azure Cloud**
-- Use EC2/App Service for hosting
-- RDS for database (if added)
-- S3/Blob Storage for data backups
-
-### **Option 5: Docker + Kubernetes**
-- Scalable microservices architecture
-- Load balancing for multiple users
-- Persistent storage solutions
-
----
-
-## 📚 Learning Resources
-
-### **Concepts Covered**
-✅ Streamlit framework for rapid UI development  
-✅ Flask REST API design and implementation  
-✅ Scikit-learn ML pipeline construction  
-✅ Feature engineering and encoding  
-✅ Model training, evaluation, and serialization  
-✅ Frontend-backend communication (HTTP/JSON)  
-✅ UX design with animations and feedback  
-✅ State management in web applications  
-✅ Data preprocessing and normalization  
-✅ Cross-origin resource sharing (CORS)  
-
-### **Further Learning**
-- **ML Enhancement**: Try XGBoost, Random Forest, Neural Networks
-- **API Testing**: Learn Postman, REST Client
-- **Frontend**: Upgrade to React, Vue, or Angular
-- **Database**: Integrate SQLAlchemy with PostgreSQL
-- **DevOps**: Learn Docker, CI/CD pipelines
-
----
-
-## 📊 Example Workflow
-
-```
-┌─────────────────────────────────────────────────────┐
-│ USER OPENS APPLICATION                              │
-│ http://localhost:8501                               │
-└─────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────┐
-│ PAGE 1: LOGIN                                       │
-│ ├─ Enter: Priya Singh                              │
-│ ├─ Reg No: 21AIDS045                               │
-│ ├─ Password: SecurePass123                         │
-│ └─ Department: CSE, Year: II, Section: A           │
-└─────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────┐
-│ PAGE 2: PERFORMANCE ANALYSIS                        │
-│ ├─ Attendance: 90%                                  │
-│ ├─ Pays Attention: Always                          │
-│ ├─ Takes Notes: Yes                                │
-│ ├─ Teacher Interaction: Often                      │
-│ └─ Click: "🔮 Analyse & Predict"                   │
-└─────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────┐
-│ BACKEND PROCESSING                                  │
-│ ├─ Encode inputs using label_encoders              │
-│ ├─ Scale features (StandardScaler)                 │
-│ ├─ Transform to polynomial features (degree=2)     │
-│ ├─ Pass through LinearRegression model             │
-│ └─ Return prediction: 87.2%                        │
-└─────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────┐
-│ FRONTEND DISPLAYS RESULTS                           │
-│ ├─ Predicted Marks: 87.2%                          │
-│ ├─ Performance Level: HIGH                         │
-│ ├─ 🎊 BALLOONS ANIMATION! 🎉                       │
-│ └─ Success Message: "Excellent Performance!"       │
-└─────────────────────────────────────────────────────┘
-                          ↓
-┌─────────────────────────────────────────────────────┐
-│ OPTIONAL: EXPORT RESULTS                            │
-│ └─ Click: "⬇️ Download Predictions CSV"             │
-└─────────────────────────────────────────────────────┘
-```
-
----
-
-## 📞 Support & Next Steps
-
-### **Common Enhancements**
-
-1. **Database Integration**
-   - Store student records in PostgreSQL/MongoDB
-   - Persist prediction history
-   - Enable multi-student comparison
-
-2. **Advanced Analytics**
-   - Student performance trends over time
-   - Cohort analysis and benchmarking
-   - Department-level performance comparison
-
-3. **Improved ML Models**
-   - Implement XGBoost, LightGBM, CatBoost
-   - Try Deep Learning (Neural Networks)
-   - Ensemble methods for better predictions
-
-4. **Enhanced UI/UX**
-   - Dashboard with interactive charts
-   - Real-time student monitoring
-   - Mobile-responsive design
-   - Dark mode support
-
-5. **API Enhancements**
-   - API key authentication
-   - Rate limiting
-   - Swagger/OpenAPI documentation
-   - GraphQL endpoint
-
-6. **DevOps & Deployment**
-   - Docker containerization
-   - GitHub Actions CI/CD
-   - Cloud deployment (AWS, Azure, GCP)
-   - Automated testing suite
-
----
-
-## ✅ Pre-Launch Checklist
-
-Before running the application:
-
-```
-✓ Python 3.8+ installed
-✓ Virtual environment created and activated
-✓ requirements.txt installed (pip install -r requirements.txt)
-✓ frontend.py exists and is readable
-✓ backend.py exists and is readable
-✓ attendance_survey.csv exists in project root
-✓ marks_percentage_prediction.pkl file available (or will be created)
-✓ Port 5000 is available (backend)
-✓ Port 8501 is available (frontend)
-✓ .gitignore file configured
-✓ README.md reviewed
-```
-
----
-
-## 📄 License & Attribution
-
-This project is provided for educational and learning purposes.
-
-### **Built With** ❤️
-- **Streamlit** - Beautiful web app framework
-- **Flask** - Lightweight web framework
-- **Scikit-Learn** - Machine learning library
-- **Pandas & NumPy** - Data processing
-- **Joblib** - Model serialization
-
----
-
-## 👨‍💻 Developer Information
-
-### **Project Structure Design**
-- Modular architecture for easy maintenance
-- Separation of concerns (frontend/backend)
-- Reusable ML model handler class
-- Comprehensive error handling
-
-### **Code Quality**
-- PEP 8 compliant
-- Comprehensive docstrings
-- Type hints where applicable
-- Clear variable naming
-
----
-
-## 📞 Contact & Support
-
-For issues, questions, or suggestions:
-
-1. **Check Troubleshooting Section** - Most common issues are documented
-2. **Review API Documentation** - Verify request/response formats
-3. **Check Logs** - Terminal output provides debugging information
-4. **Verify Dependencies** - Run `pip list` to confirm installations
-
----
-
-## 🎓 Educational Value
-
-This project demonstrates:
-- Full-stack ML application development
-- REST API design principles
-- Frontend-backend integration
-- ML model deployment
-- Production-ready code practices
-- User experience design
-- Data preprocessing techniques
-- Model evaluation metrics
-
----
-
-**Ready to predict student performance! 🚀**
-
-*Last Updated: 2024*  
-*Version: 1.0.0*
-
----
-
-### Quick Links
-- 📖 [API Documentation](#-api-documentation)
-- 🛠️ [Troubleshooting](#-troubleshooting)
-- 🧠 [ML Model Details](#-machine-learning-model)
-- 🚀 [Deployment Guide](#-deployment-options)
+Dự án được sử dụng cho mục đích học tập và thử nghiệm. Khi sử dụng lại nguồn trong một sản phẩm khác, cần bám sát yêu cầu của kho lưu trữ hoặc bổ sung giấy phép phù hợp.
